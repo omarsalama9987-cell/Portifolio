@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">  <!-- لدعم اللغة العربية -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بحوث</title>
+    <style>
+        /* إعادة تعيين الأساسيات */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;  /* تغيير: min-height بدلاً من height للسماح بالتمرير */
+            position: relative;
+            /* إزالة overflow: hidden; للسماح بالتمرير الطبيعي */
+            background-color: #000;  /* خلفية احتياطية */
+        }
+
+        /* طبقة الخلفية الـ slideshow - تغطي الشاشة فقط، لكن الصفحة تتمرر */
+        .background-slideshow {
+            position: fixed;  /* ثابتة أثناء التمرير */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;  /* تغطي الشاشة المرئية فقط */
+            z-index: -1;  /* خلف كل شيء */
+        }
+
+        /* كل صورة في الـ slideshow */
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        /* المحتوى الرئيسي - يمكن أن يكون طويلاً للتمرير */
+        .content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 50px 20px;
+            color: white;
+            margin: 20px;
+            border-radius: 15px;
+            max-width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;  /* تحسين القراءة */
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            font-size: 2em;
+            margin: 40px 0 20px;
+            color: #ffd700;  /* لون ذهبي للعناوين الفرعية */
+        }
+
+        p {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        /* محتوى إضافي للاختبار - أضف المزيد هنا */
+        .section {
+            margin: 40px 0;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        /* تحسين للهواتف */
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px 10px;
+                margin: 10px;
+                max-width: 95%;
+            }
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style> 
+     <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: #2c3e50; /* لون خلفية داكن */
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center; /* توسيط القائمة */
+        }
+
+        nav li {
+            margin: 0 15px;
+        }
+
+        nav a {
+            display: block;
+            color: #ecf0f1; /* لون نص أبيض */
+            text-decoration: none;
+            padding: 15px 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #34495e; /* لون خلفية عند التمرير */
+            color: #f39c12; /* لون نص عند التمرير */
+        }
+
+        section {
+            padding: 100px 20px 50px; /* إضافة padding-top لتجنب التداخل مع القائمة الثابتة */
+            min-height: 100vh;
+            border-bottom: 1px solid #ddd;
+        }
+
+                /* div الصورة الأسود الشفاف */
+        .image-container {
+            background-color: rgba(0, 0, 0, 0.7); /* أسود شفاف */
+            width: 1000px; /* حجم متوسط */
+            height: 600px;
+            margin: 20px auto; /* توسيط */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px; /* زوايا مستديرة */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .image-container img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 8px; /* زوايا مستديرة للصورة */
+        }
+
+        section {
+            padding: 100px 20px 50px; /* إضافة padding-top لتجنب التداخل مع القائمة الثابتة */
+            min-height: 100vh;
+            border-bottom: 1px solid #ddd;
+        }
+
+        section:nth-child(even) {
+            background-color: #ecf0f1;
+        }
+
+        html {
+            scroll-behavior: smooth; /* تمرير سلس */
+        }
+
+        @media (max-width: 600px) {
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav li {
+                margin: 0;
+            }
+            nav a {
+                padding: 10px;
+            }
+            .sound-icon {
+                font-size: 20px;
+            }
+            .image-container {
+                width: 250px;
+                height: 150px;
+            }
+        }
+
+        section:nth-child(even) {
+            background-color: #ecf0f1;
+        }
+
+        html {
+            scroll-behavior: smooth; /* تمرير سلس */
+        }
+
+        @media (max-width: 600px) {
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav li {
+                margin: 0;
+            }
+            nav a {
+                padding: 10px;
+            }
+        }
+
+                /* أيقونة الصوت */
+        .sound-icon {
+            font-size: 24px;
+            color: #ecf0f1;
+            cursor: pointer;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .sound-icon:hover {
+            color: #f39c12;
+            transform: scale(1.1);
+        }
+
+        .sound-icon.playing {
+            color: #e74c3c; /* لون أحمر عند التشغيل */
+        }
+
+        section {
+            padding: 100px 20px 50px; /* إضافة padding-top لتجنب التداخل مع القائمة الثابتة */
+            min-height: 100vh;
+            border-bottom: 1px solid #ddd;
+        }
+
+        section:nth-child(even) {
+            background-color: #ecf0f1;
+        }
+
+        html {
+            scroll-behavior: smooth; /* تمرير سلس */
+        }
+
+        @media (max-width: 600px) {
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav li {
+                margin: 0;
+            }
+            nav a {
+                padding: 10px;
+            }
+            .sound-icon {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- طبقة الخلفية الـ slideshow -->
+    <div class="background-slideshow">
+        <div class="slide active" style="background-image: url('صورة واتساب بتاريخ 2025-10-06 في 21.09.35_2c64fc60.jpg');"></div>
+        <div class="slide" style="background-image: url('صورة واتساب بتاريخ 2025-10-06 في 21.09.35_9af04f11.jpg');"></div>
+        <div class="slide" style="background-image: url('صورة واتساب بتاريخ 2025-10-06 في 21.09.36_4c26b5c9.jpg');"></div>
+        <div class="slide" style="background-image: url('صورة واتساب بتاريخ 2025-10-06 في 21.09.36_21a1effa.jpg');"></div>
+        <div class="slide" style="background-image: url('صورة واتساب بتاريخ 2025-10-06 في 21.09.36_53a36ddb.jpg');"></div>
+        <div class="slide" style="background-image: url('صورة واتساب بتاريخ 2025-10-06 في 21.09.36_b12c2368.jpg');"></div>
+        <div class="slide" style="background-image: url('صورة واتساب بتاريخ 2025-10-06 في 21.09.36_e121722e.jpg');"></div>
+        <div class="slide" style="background-image: url('صورة واتساب بتاريخ 2025-10-06 في 21.09.36_eff93a81.jpg');"></div>
+        <div class="slide" style="background-image: url('صورة واتساب بتاريخ 2025-10-06 في 21.09.37_9fec3967.jpg');"></div>
+        <div class="slide" style="background-image: url('صورة واتساب بتاريخ 2025-10-06 في 21.09.37_58c8f47f.jpg');"></div>
+        <div class="slide" style="background-image: url('صورة واتساب بتاريخ 2025-10-06 في 21.09.37_96cbc98b.jpg');"></div>
+        <!-- أضف المزيد هنا -->
+    </div>
+
+        <!-- عنصر الصوت (غير تلقائي، src ثابت هنا - غيّره في المحرر) -->
+    <audio id="background-audio" loop>
+        <source id="audio-source" src="Find(chosic.com).mp3" type="audio/mpeg">
+        متصفحك لا يدعم عنصر الصوت.
+    </audio>
+
+        <nav>
+            <div class="sound-icon" id="sound-toggle" title="انقر لتشغيل/إيقاف الصوت">🔊</div> <!-- أيقونة الصوت -->
+        <ul>
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#section 1">ما هو التغيرالمناخي</a></li>
+            <li><a href="#section 2">ما هي أسباب التغير المناخي</a></li>
+            <li><a href="#section 3">ما هو الاحتباس الحراري</a></li>
+            <li><a href="#section 4">ما هي الآثار الجانية أو المترتبة على التغير المناخي</a></li>
+            <li><a href="#section 5">بعض الأمثلة عن نتائج التغير المناخي</a></li>
+            <li><a href="#section 6">كيف يمكن حل مشكلة التغيرات المناخية</a></li>
+        </ul>
+    </nav>
+
+
+
+    <!-- المحتوى الرئيسي - الآن يمكن تمريره -->
+    <div style="color: white;">
+        <div class="content" id="home">
+            <h1 class="content" style="color: rgb(17, 153, 207);">(التغير المناخي)</h1>
+            <hr>
+        </div>  
+            <div class="right">
+                <div id="section 1">
+                    <br>
+                    <br>
+                    <br>
+                    <h2>ما هو التغير المناخي؟</h2>
+                    <p>.أولا التغير المناخي هو التغير المفاجئ في المناخ سواء كان في درجات الحرارة أو الأمطار أو غيرها من التغيرات</p>
+                </div>
+             <br>
+                <div id="section 2">
+                    <br>
+                    <br>
+                    <br>
+                    <h2>ما هي أسباب التغير المناخي؟</h2>
+                    <p>من أسباب التغير المناخي ارتفاع نسبة بعض الغازات في الطبيعة مثل ثاني أكسيد الكربون الذي يعمل على حدوث ظاهرة تسمى الاحتباس الحراري </p>
+                </div>  
+             <br>
+                <div id="section 3">
+                    <br>
+                    <br>
+                    <br>
+                    <h2>ما هو الاحتباس الحراري؟</h2>
+                        <p>الاحتباس الحراري هو دخول أشعة الشمس (الأشعة تحت الحمراء) إلى الغلاف الجوي ثم يخرج مجددا إلى خارج كوكب الأرض لكن بسبب بعض الغازات (الغازات الدفيئة)
+                            مثل ثاني أكسيد الكربون تقوم بحبس أشعة الشمس داخل الغلاف الجوي للأرض مما يجعل الحرارة غير قادرة على الخروج من الأرض مما يؤدي إلى زيادة درجات الحرارة على الأرض و تغير أماكن دورة المياه على الأرض من مكان إلى آخر مسببة كوارث بيئية 
+                        </p>
+                </div>
+             <br>
+                <div id="section 4">
+                    <br>
+                    <br>
+                    <br>
+                    <h2>ما هي الآثار الجانية أو المترتبة على التغير المناخي؟</h2>
+                        <p>
+                            من النتائج المترتبة على التغير المناخي حلول موجات الجفاف و الفيضانات الغير طبيعية و حرائق الغابات و ارتفاع منسوب البحار و المحيطات و انقراض بعض
+                            الكائنات الحية
+                        </p>
+                                <!-- div الصورة -->
+                            <div class="image-container">
+                                <img src="287237.jpg" alt="صورة وصفية"> <!-- غيّر src إلى مسار صورةك -->
+                            </div>
+                </div>
+             <br>   
+                <div id="section 5">
+                    <br>
+                    <br>
+                    <br>
+                    <h2>بعض الأمثلة عن نتائج التغير المناخي</h2>
+                    <p>
+                     من أمثلة الكوارث البيئية الناتجة عن التغير المناخي حرائق الغابات في تركيا و كاليفورنيا بالولايات المتحدة الأمريكية و أيضا موجات الجفاف و الفيضانات
+                     مثل الفياضانات في تايلاند و إندونيسيا و ارتفاع منسوب البحار و المحيطات مثل غرق بعض الأجزاء في هولندا و المدن و الجزر المهددة بالغرق مثل الإسكندرية في مصر و جزر الفلبين و المالديف و ناورو في المحيط الهادئ و إندونيسيا و بعض أجزاء اليونان و جزر القمر و سيشل و موريشيوس
+                    و من النتائج المترتبة أيضا على التغير المناخي الأعاصير و ذوبان الجليد كما في القطبين و قمم الجبال مما يؤدي إلى ارتفاع منسوب البحار و المحيطات و حدوث السيول و الإنهيارات الجليدية في الجبال
+                    </p>
+                </div>
+             <br>
+                <div id="section 6">
+                    <br>
+                    <br>
+                    <br>
+                    <h2>كيف يمكن حل مشكلة التغيرات المناخية؟</h2>
+                    <p>
+                    التوقف عن الصناعات الملوثة التي تنتج الغازات الدفيئة مثل انتاج الكهرباء من الوقود الأحفوري و استخدام الطاقة المتجددة مثل الطاقة الشمسية و طاقة الرياح و الطاقة الكهرومائية و التركيز على صناعة السيارات كهربية بدلا من التي تعتمد على الوقود الأحفوري
+                    </p>
+                </div>
+            </div>    
+    </div>
+
+    <script>
+        // JavaScript للتبديل التلقائي (نفس السابق)
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+
+        function showNextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        setInterval(showNextSlide, 3000);  // 3 ثوانٍ لكل صورة
+    </script>
+        <script>
+         // إنشاء عنصر الصوت ديناميكياً
+            const audio = new Audio('Chillout-chosic.com_.mp3'); // استبدل 'music.mp3' باسم ملفك أو رابط كامل
+            audio.loop = true; // تكرار الموسيقى
+            audio.autoplay = true; // محاولة التشغيل التلقائي
+        
+            // تشغيل الصوت عند تحميل الصفحة
+            window.addEventListener('load', function() {
+                audio.play().catch(function(error) {
+                console.log('خطأ في تشغيل الصوت التلقائي:', error);
+                // إذا فشل، يمكن إضافة رسالة للمستخدم هنا
+                });
+            });
+        </script>
+</body>
+</html>

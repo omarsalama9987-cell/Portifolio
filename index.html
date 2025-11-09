@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta author="Omar Salama">
     <title>بحوث</title>
     <style>
         /* إعادة تعيين الأساسيات */
@@ -14,23 +15,21 @@
 
         body {
             font-family: Arial, sans-serif;
-            min-height: 100vh;  /* تغيير: min-height بدلاً من height للسماح بالتمرير */
+            min-height: 100vh;
             position: relative;
-            /* إزالة overflow: hidden; للسماح بالتمرير الطبيعي */
-            background-color: #000;  /* خلفية احتياطية */
+            background-color: #000;
         }
 
-        /* طبقة الخلفية الـ slideshow - تغطي الشاشة فقط، لكن الصفحة تتمرر */
+        /* طبقة الخلفية الـ slideshow */
         .background-slideshow {
-            position: fixed;  /* ثابتة أثناء التمرير */
+            position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            height: 100vh;  /* تغطي الشاشة المرئية فقط */
-            z-index: -1;  /* خلف كل شيء */
+            height: 100vh;
+            z-index: -1;
         }
 
-        /* كل صورة في الـ slideshow */
         .slide {
             position: absolute;
             width: 100%;
@@ -46,7 +45,7 @@
             opacity: 1;
         }
 
-        /* المحتوى الرئيسي - يمكن أن يكون طويلاً للتمرير */
+        /* المحتوى الرئيسي */
         .content {
             position: relative;
             z-index: 1;
@@ -58,7 +57,7 @@
             max-width: 80%;
             margin-left: auto;
             margin-right: auto;
-            line-height: 1.6;  /* تحسين القراءة */
+            line-height: 1.6;
         }
 
         h1 {
@@ -70,7 +69,7 @@
         h2 {
             font-size: 2em;
             margin: 40px 0 20px;
-            color: #ffd700;  /* لون ذهبي للعناوين الفرعية */
+            color: #ffd700;
         }
 
         p {
@@ -78,13 +77,12 @@
             margin-bottom: 20px;
         }
 
-        /* محتوى إضافي للاختبار - أضف المزيد هنا */
         .section {
             margin: 40px 0;
             padding: 20px;
             background-color: rgba(255, 255, 255, 0.1);
             border-radius: 10px;
-            scroll-margin-top: 80px;  /* إصلاح: إضافة هامش تمرير لتجنب إخفاء العنوان خلف القائمة */
+            scroll-margin-top: 80px;
         }
 
         /* تحسين للهواتف */
@@ -125,22 +123,14 @@
                 margin: 20px 0;
             }
         }
-    </style> 
-     <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
-            color: #333;
-        }
 
+        /* القائمة التنقل */
         nav {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
-            background-color: #2c3e50; /* لون خلفية داكن */
+            background-color: #2c3e50;
             z-index: 1000;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
@@ -164,10 +154,9 @@
         }
 
         .sound-icon.playing {
-            color: #e74c3c; /* لون أحمر عند التشغيل */
+            color: #e74c3c;
         }
 
-        /* Hamburger menu */
         .hamburger {
             display: none;
             flex-direction: column;
@@ -188,7 +177,7 @@
             margin: 0;
             padding: 0;
             display: flex;
-            justify-content: center; /* توسيط القائمة */
+            justify-content: center;
         }
 
         nav li {
@@ -197,15 +186,15 @@
 
         nav a {
             display: block;
-            color: #ecf0f1; /* لون نص أبيض */
+            color: #ecf0f1;
             text-decoration: none;
             padding: 15px 20px;
             transition: background-color 0.3s, color 0.3s;
         }
 
         nav a:hover {
-            background-color: #34495e; /* لون خلفية عند التمرير */
-            color: #f39c12; /* لون نص عند التمرير */
+            background-color: #34495e;
+            color: #f39c12;
         }
 
         /* Mobile styles */
@@ -213,7 +202,6 @@
             .hamburger {
                 display: flex;
             }
-
             nav ul {
                 position: absolute;
                 top: 100%;
@@ -224,63 +212,39 @@
                 display: none;
                 text-align: center;
             }
-
             nav ul.show {
                 display: flex;
             }
-
             nav li {
                 margin: 0;
             }
-
             nav a {
                 padding: 10px;
             }
-
             .sound-icon {
                 font-size: 20px;
             }
         }
 
-        section {
-            padding: 100px 20px 50px; /* إضافة padding-top لتجنب التداخل مع القائمة الثابتة */
-            min-height: 100vh;
-            border-bottom: 1px solid #ddd;
-        }
-
-                /* div الصورة الأسود الشفاف */
+        /* div الصورة مع التعديل: خلفية سوداء شفافة تحيط بالصورة بـ 10px */
         .image-container {
-            background-color: rgba(0, 0, 0, 0.7); /* أسود شفاف */
-            height: 340px;
-            width: 540px;
-            margin: 20px auto; /* توسيط */
+            margin: 20px auto;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 10px; /* زوايا مستديرة */
+            border-radius: 10px;
+            padding: 10px; /* مساحة 10px حول الصورة */
+            background-color: rgba(0, 0, 0, 0.5); /* خلفية سوداء شفافة */
         }
 
         .image-container img {
             max-width: 100%;
             max-height: 100%;
-            border-radius: 8px; /* زوايا مستديرة للصورة */
+            border-radius: 10px; /* زوايا مستديرة للصورة */
+            /* لا حدود هنا، الخلفية تحيط بها عبر padding */
         }
 
-        section {
-            padding: 100px 20px 50px; /* إضافة padding-top لتجنب التداخل مع القائمة الثابتة */
-            min-height: 100vh;
-            border-bottom: 1px solid #ddd;
-        }
-
-        section:nth-child(even) {
-            background-color: #ecf0f1;
-        }
-
-        html {
-            scroll-behavior: smooth; /* تمرير سلس */
-            scroll-padding-top: 80px; /* إضافة هامش تمرير لتجنب إخفاء العنوان خلف القائمة الثابتة */
-        }
-
+        /* تحسينات إضافية للشاشات */
         @media (max-width: 600px) {
             nav ul {
                 flex-direction: column;
@@ -296,13 +260,12 @@
                 font-size: 20px;
             }
             .image-container {
-                width: 90%; /* جعل العرض نسبياً */
-                height: auto; /* ارتفاع تلقائي */
-                max-width: 840px; /* حد أقصى */
+                width: 90%;
+                height: auto;
+                max-width: 840px;
             }
         }
 
-        /* إضافة للشاشات الأكبر */
         @media (min-width: 1200px) {
             .content {
                 max-width: 1200px;
@@ -313,25 +276,13 @@
             }
         }
 
-                /* أيقونة الصوت */
-        .sound-icon {
-            font-size: 24px;
-            color: #ecf0f1;
-            cursor: pointer;
-            transition: color 0.3s, transform 0.3s;
-        }
-
-        .sound-icon:hover {
-            color: #f39c12;
-        }
-
-        .sound-icon.playing {
-            color: #e74c3c; /* لون أحمر عند التشغيل */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
         }
     </style>
 </head>
 <body>
-
     <!-- طبقة الخلفية الـ slideshow -->
     <div class="background-slideshow">
         <div class="slide active" style="background-image: url('صورة واتساب بتاريخ 2025-10-06 في 21.09.35_2c64fc60.jpg');"></div>
@@ -345,87 +296,74 @@
         <div class="slide" style="background-image: url('صورة واتساب بتاريخ 2025-10-06 في 21.09.37_9fec3967.jpg');"></div>
         <div class="slide" style="background-image: url('صورة واتساب بتاريخ 2025-10-06 في 21.09.37_58c8f47f.jpg');"></div>
         <div class="slide" style="background-image: url('صورة واتساب بتاريخ 2025-10-06 في 21.09.37_96cbc98b.jpg');"></div>
-        <!-- أضف المزيد هنا -->
     </div>
 
-        <nav>
-            <div class="nav-container">
-                <div class="hamburger" id="hamburger">
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                </div>
-                <div class="sound-icon" id="sound-toggle" title="انقر لتشغيل/إيقاف الصوت">🔊</div> <!-- أيقونة الصوت -->
-                <ul id="nav-menu">
-                    <li><a href="#home">الرئيسية</a></li>
-                    <li><a href="#section 1">ما هو التغيرالمناخي</a></li>
-                    <li><a href="#section 2">ما هي أسباب التغير المناخي</a></li>
-                    <li><a href="#section 3">ما هو الاحتباس الحراري</a></li>
-                    <li><a href="#section 4">ما هي الآثار الجانية أو المترتبة على التغير المناخي</a></li>
-                    <li><a href="#section 5">بعض الأمثلة عن نتائج التغير المناخي</a></li>
-                    <li><a href="#section 6">كيف يمكن حل مشكلة التغيرات المناخية</a></li>
-                </ul>
+    <nav>
+        <div class="nav-container">
+            <div class="hamburger" id="hamburger">
+                <div></div>
+                <div></div>
+                <div></div>
             </div>
-        </nav>
+            <div class="sound-icon" id="sound-toggle" title="انقر لتشغيل/إيقاف الصوت">🔊</div>
+            <ul id="nav-menu">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#section 1">ما هو التغير المناخي</a></li> <!-- إصلاح الإملاء -->
+                <li><a href="#section 2">ما هي أسباب التغير المناخي</a></li>
+                <li><a href="#section 3">ما هو الاحتباس الحراري</a></li>
+                <li><a href="#section 4">ما هي الآثار الجانية أو المترتبة على التغير المناخي</a></li>
+                <li><a href="#section 5">بعض الأمثلة عن نتائج التغير المناخي</a></li>
+                <li><a href="#section 6">كيف يمكن حل مشكلة التغيرات المناخية</a></li>
+            </ul>
+        </div>
+    </nav>
 
-
-
-    <!-- المحتوى الرئيسي - الآن يمكن تمريره -->
+    <!-- المحتوى الرئيسي -->
     <div style="color: white;">
         <div class="content" id="home">
-            <h1 class="content" style="color: rgb(17, 153, 207);">(التغير المناخي)</h1>
+            <h1 style="color: rgb(17, 153, 207);">(التغير المناخي)</h1>
             <hr>
-        </div>  
-            <div class="right">
-                <div id="section 1" class="section">
-                    <h2>ما هو التغير المناخي؟</h2>
-                    <p>.أولا التغير المناخي هو التغير المفاجئ في المناخ سواء كان في درجات الحرارة أو الأمطار أو غيرها من التغيرات</p>
+        </div>
+        <div class="right">
+            <div id="section 1" class="section">
+                <h2>ما هو التغير المناخي؟</h2>
+                <p>.أولا التغير المناخي هو التغير المفاجئ في المناخ سواء كان في درجات الحرارة أو الأمطار أو غيرها من التغيرات</p>
+            </div>
+            <br>
+            <div id="section 2" class="section">
+                <h2>ما هي أسباب التغير المناخي؟</h2>
+                <p>من أسباب التغير المناخي ارتفاع نسبة بعض الغازات في الطبيعة مثل ثاني أكسيد الكربون الذي يعمل على حدوث ظاهرة تسمى الاحتباس الحراري</p>
+            </div>
+            <br>
+            <div id="section 3" class="section">
+                <h2>ما هو الاحتباس الحراري؟</h2>
+                <p>الاحتباس الحراري هو دخول أشعة الشمس (الأشعة تحت الحمراء) إلى الغلاف الجوي ثم يخرج مجددا إلى خارج كوكب الأرض لكن بسبب بعض الغازات (الغازات الدفيئة) مثل ثاني أكسيد الكربون تقوم بحبس أشعة الشمس داخل الغلاف الجوي للأرض مما يجعل الحرارة غير قادرة على الخروج من الأرض مما يؤدي إلى زيادة درجات الحرارة على الأرض و تغير أماكن دورة المياه على الأرض من مكان إلى آخر مسببة كوارث بيئية</p>
+            </div>
+            <br>
+            <div id="section 4" class="section">
+                <h2>ما هي الآثار الجانية أو المترتبة على التغير المناخي؟</h2>
+                <p>من النتائج المترتبة على التغير المناخي حلول موجات الجفاف و الفيضانات الغير طبيعية و حرائق الغابات و ارتفاع منسوب البحار و المحيطات و انقراض بعض الكائنات الحية</p>
+                <div class="image-container">
+                    <a href="https://www.youtube.com/shorts/jmie8qsBCd0?feature=share">
+                        <img src="287237.jpg" alt="صورة وصفية" height="400" width="800" title="في لينك في الصورة">
+                    </a>
                 </div>
-             <br>
-                <div id="section 2" class="section">
-                    <h2>ما هي أسباب التغير المناخي؟</h2>
-                    <p>من أسباب التغير المناخي ارتفاع نسبة بعض الغازات في الطبيعة مثل ثاني أكسيد الكربون الذي يعمل على حدوث ظاهرة تسمى الاحتباس الحراري </p>
-                </div>  
-             <br>
-                <div id="section 3" class="section">
-                    <h2>ما هو الاحتباس الحراري؟</h2>
-                        <p>الاحتباس الحراري هو دخول أشعة الشمس (الأشعة تحت الحمراء) إلى الغلاف الجوي ثم يخرج مجددا إلى خارج كوكب الأرض لكن بسبب بعض الغازات (الغازات الدفيئة)
-                            مثل ثاني أكسيد الكربون تقوم بحبس أشعة الشمس داخل الغلاف الجوي للأرض مما يجعل الحرارة غير قادرة على الخروج من الأرض مما يؤدي إلى زيادة درجات الحرارة على الأرض و تغير أماكن دورة المياه على الأرض من مكان إلى آخر مسببة كوارث بيئية 
-                        </p>
-                </div>
-             <br>
-                <div id="section 4" class="section">
-                    <h2>ما هي الآثار الجانية أو المترتبة على التغير المناخي؟</h2>
-                        <p>
-                            من النتائج المترتبة على التغير المناخي حلول موجات الجفاف و الفيضانات الغير طبيعية و حرائق الغابات و ارتفاع منسوب البحار و المحيطات و انقراض بعض
-                            الكائنات الحية
-                        </p>
-                                <!-- div الصورة -->
-                            <div class="image-container">
-                                <a href="https://www.youtube.com/shorts/jmie8qsBCd0?feature=share"><img src="287237.jpg" alt="صورة وصفية" height="400" width="800" title="في لينك في الصورة"> <!-- غيّر src إلى مسار صورةك --></a>
-                            </div>
-                </div>
-             <br>   
-                <div id="section 5" class="section">
-                    <h2>بعض الأمثلة عن نتائج التغير المناخي</h2>
-                    <p>
-                     من أمثلة الكوارث البيئية الناتجة عن التغير المناخي حرائق الغابات في تركيا و كاليفورنيا بالولايات المتحدة الأمريكية و أيضا موجات الجفاف و الفيضانات
-                     مثل الفيضانات في تايلاند و إندونيسيا و ارتفاع منسوب البحار و المحيطات مثل غرق بعض الأجزاء في هولندا و المدن و الجزر المهددة بالغرق مثل الإسكندرية في مصر و جزر الفلبين و المالديف و ناورو في المحيط الهادئ و إندونيسيا و بعض أجزاء اليونان و جزر القمر و سيشل و موريشيوس
-                    و من النتائج المترتبة أيضا على التغير المناخي الأعاصير و ذوبان الجليد كما في القطبين و قمم الجبال مما يؤدي إلى ارتفاع منسوب البحار و المحيطات و حدوث السيول و الإنهيارات الجليدية في الجبال
-                    </p>
-                </div>
-             <br>
-                <div id="section 6" class="section">
-                    <h2>كيف يمكن حل مشكلة التغيرات المناخية؟</h2>
-                    <p>
-                    التوقف عن الصناعات الملوثة التي تنتج الغازات الدفيئة مثل انتاج الكهرباء من الوقود الأحفوري و استخدام الطاقة المتجددة مثل الطاقة الشمسية و طاقة الرياح و الطاقة الكهرومائية و التركيز على صناعة السيارات كهربية بدلا من التي تعتمد على الوقود الأحفوري
-                    </p>
-                </div>
-            </div>    
+            </div>
+            <br>
+            <div id="section 5" class="section">
+                <h2>بعض الأمثلة عن نتائج التغير المناخي</h2>
+                <p>من أمثلة الكوارث البيئية الناتجة عن التغير المناخي حرائق الغابات في تركيا و كاليفورنيا بالولايات المتحدة الأمريكية و أيضا موجات الجفاف و الفيضانات مثل الفيضانات في تايلاند و إندونيسيا و ارتفاع منسوب البحار و المحيطات مثل غرق بعض الأجزاء في هولندا و المدن و الجزر المهددة بالغرق مثل الإسكندرية في مصر و جزر الفلبين و المالديف و ناورو في المحيط الهادئ و إندونيسيا و بعض أجزاء اليونان و جزر القمر و سيشل و موريشيوس و من النتائج المترتبة أيضا على التغير المناخي الأعاصير و ذوبان الجليد كما في القطبين و قمم الجبال مما يؤدي إلى ارتفاع منسوب البحار و المحيطات و حدوث السيول و الإنهيارات الجليدية في الجبال</p>
+            </div>
+            <br>
+            <div id="section 6" class="section">
+                <h2>كيف يمكن حل مشكلة التغيرات المناخية؟</h2>
+                <p>التوقف عن الصناعات الملوثة التي تنتج الغازات الدفيئة مثل انتاج الكهرباء من الوقود الأحفوري و استخدام الطاقة المتجددة مثل الطاقة الشمسية و طاقة الرياح و الطاقة الكهرومائية و التركيز على صناعة السيارات كهربية بدلا من التي تعتمد على الوقود الأحفوري</p>
+            </div>
+        </div>
     </div>
 
     <script>
-        // JavaScript للتبديل التلقائي (نفس السابق)
+        // JavaScript للتبديل التلقائي
         const slides = document.querySelectorAll('.slide');
         let currentSlide = 0;
 
@@ -435,9 +373,8 @@
             slides[currentSlide].classList.add('active');
         }
 
-        setInterval(showNextSlide, 3000);  // 3 ثوانٍ لكل صورة
-
-        // Hamburger menu toggle
+        setInterval(showNextSlide, 3000);  // 3 ثوانٍ لكل صور
+ // Hamburger menu toggle
         const hamburger = document.getElementById('hamburger');
         const navMenu = document.getElementById('nav-menu');
 
